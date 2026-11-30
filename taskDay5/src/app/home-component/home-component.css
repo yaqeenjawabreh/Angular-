@@ -1,0 +1,44 @@
+h2 { margin-top: 0; }
+
+ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.name {
+  flex: 1;
+  font-weight: bold;
+}
+
+li a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+li a:hover { text-decoration: underline; }
+
+ button {
+  padding: 6px 14px;
+
+  margin: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+ button:hover { background: #1d4ed8; }

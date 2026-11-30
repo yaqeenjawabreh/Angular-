@@ -1,0 +1,17 @@
+@if (selectedProduct) {
+  <div>
+    <img [src]="selectedProduct.Image" class="card-img-top object-fit-contain p-2" style="height: 200px;">
+    <h2>{{ selectedProduct.productsName }}</h2>
+    <p>{{ selectedProduct.Description }}</p>
+    <p>Category: {{ selectedProduct.category }}</p>
+    <p>Price: {{ selectedProduct.Price }}$</p>
+    @if (selectedProduct.discount > 0) {
+      <p>Discount: {{ selectedProduct.discount }}%</p>
+    }
+    <p>{{ selectedProduct.Availability ? 'Available' : 'Out of Stock' }}</p>
+  </div>
+} @else {
+  <p>Product not found.</p>
+}
+
+<button [routerLink]="['/products']">Back to Products</button>

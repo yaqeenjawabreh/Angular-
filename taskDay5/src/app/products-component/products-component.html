@@ -1,0 +1,20 @@
+<div class="container ">
+  <div class="row ">
+
+    @for (p of products; track p.id) {
+      <div class="col-md-4 col-lg-3">
+        <div class="card ">
+          <img [src]="p.Image" class="card-img-top object-fit-contain " style="height: 200px;">
+          <div class="card-body">
+            <h5 class="card-title">{{ p.productsName }}</h5>
+            <p>{{ p.category }}</p>
+            <p>{{ p.Availability ? 'Available' : 'Out of Stock' }}</p>
+            <p>{{ p.Price }}$</p>
+            <button [routerLink]="['/products', p.id]" type="button" class="btn ">Details</button>
+          </div>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>
