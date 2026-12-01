@@ -4,13 +4,20 @@
     @for (p of products; track p.id) {
       <div class="col-md-4 col-lg-3">
         <div class="card ">
-          <img [src]="p.Image" class="card-img-top object-fit-contain " style="height: 200px;">
+          <img [src]="p.img" class="card-img-top object-fit-contain " style="height: 200px;">
           <div class="card-body">
-            <h5 class="card-title">{{ p.productsName }}</h5>
+            <h5 class="card-title">{{ p.name }}</h5>
             <p>{{ p.category }}</p>
-            <p>{{ p.Availability ? 'Available' : 'Out of Stock' }}</p>
-            <p>{{ p.Price }}$</p>
-            <button [routerLink]="['/products', p.id]" type="button" class="btn ">Details</button>
+            @if(p.isAvailable && p.discount > 0){
+              <p>Available</p>
+              <p>Discount: {{ p.discount }}%</p>
+            }
+            @else{
+              <p>Out of Stock</p>
+            }
+            <p>{{ p.price }}$</p>
+            <button [routerLink]="['/products', p.id]" type="button " class="btn btn-info">Details</button>
+            <button class="btn btn-danger" (click)="deleteProduct(p.id)">Delete</button>
           </div>
         </div>
       </div>
@@ -18,3 +25,33 @@
 
   </div>
 </div>
+<button [routerLink]="['/addproduct']" class="btn btn-primary mb-3">Add Product</button>
+
+
+<hr>
+
+<h1>Products Observable</h1>
+<div class="container">
+  <div class="row">
+    @for (p of productsObservable ; track p.id) {
+      <div class="col-md-4 col-lg-3">
+        <div class="card ">
+          <img [src]="p.img" class="card-img-top object-fit-contain " style="height: 200px;">
+          <div class="card-body">
+            <h5 class="card-title">{{ p.name }}</h5>
+            <p>{{ p.category }}</p>
+            @if(p.isAvailable && p.discount > 0){
+              <p>Available</p>
+              <p>Discount: {{ p.discount }}%</p>
+            }
+            @else{
+              <p>Out of Stock</p>
+            }
+            <p>{{ p.price }}$</p>
+            <button [routerLink]="['/products', p.id]" type="button " class="btn btn-info">Details</button>
+            <button class="btn btn-danger" (click)="deleteProduct(p.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>

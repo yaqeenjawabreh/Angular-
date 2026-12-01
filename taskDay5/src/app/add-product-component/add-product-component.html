@@ -1,0 +1,40 @@
+<p>add-product-component works!</p>
+
+
+<form>
+  <div class="form-group">
+    <label for="name">Product Name:</label>
+<input [(ngModel)]="product.name" name="name" type="text" class="form-control" id="name">  </div>
+  <div class="form-group">
+    <label for="price">Price:</label>
+    <input [(ngModel)]="product.price" name="price" type="number" class="form-control" id="price" placeholder="Enter price">
+  </div>
+    <div class="form-group">
+        <label for="category">Category:</label>
+        <input [(ngModel)]="product.category" name="category" type="text" class="form-control" id="category" placeholder="Enter category">
+    </div>
+  <div class="form-group">
+    <label for="description">Description:</label>
+    <textarea [(ngModel)]="product.description" name="description" class="form-control" id="description" placeholder="Enter description"></textarea>
+  </div>
+  <div class="form-group">
+    <label for="image">Image URL:</label>
+    <input [(ngModel)]="product.img" name="img" type="text" class="form-control" id="image" placeholder="Enter image URL">
+  </div>
+  <div class="form-group">
+    <label for="availability">Availability:</label>
+    <select [(ngModel)]="product.isAvailable" name="isAvailable" class="form-control" id="availability">
+      <option [value]="true">Available</option>
+      <option [value]="false">Out of Stock</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="discount">Discount (%):</label>
+    <input [(ngModel)]="product.discount" name="discount" type="number" class="form-control" id="discount" placeholder="Enter discount percentage">
+  </div>
+  <br>
+  <button (click)="addProduct()" class="btn btn-primary">Add Product</button>
+</form>
+
+
+<button (click)="goBack()" class="btn btn-secondary mt-2">Back to Products</button>

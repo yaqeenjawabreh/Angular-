@@ -8,3 +8,33 @@
 <p>Your trusted destination for modern laptops, smartphones, and smart accessories.  Discover top-quality tech with fast delivery and reliable support.</p>
 <button (click)="goToProducts()">Products</button>
 <button (click)="goToCategories()">Categories </button>
+<br>
+<p>ELECTROSHOP OVERVIEW</p>
+<p>{{ count }} Total Products   | {{ availableProducts }}  Available Products</p>
+
+<hr>
+<div class="container ">
+  <div class="row ">
+    <h2>Featured Products</h2>
+    @for (p of products.slice(0,3); track p.id) {
+      <div class="col-md-4 col-lg-3">
+        <div class="card ">
+          <img [src]="p.img" class="card-img-top object-fit-contain " style="height: 200px;">
+          <div class="card-body">
+            <h5 class="card-title">{{ p.name }}</h5>
+            <p>{{ p.category }}</p>
+            @if(p.isAvailable && p.discount > 0){
+              <p>Available</p>
+              <p>Discount: {{ p.discount }}%</p>
+            }
+            @else{
+              <p>Out of Stock</p>
+            }
+            <p>{{ p.price }}$</p>
+            <a [routerLink]="['/products', p.id]" >Details</a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

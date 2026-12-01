@@ -1,14 +1,14 @@
-@if (selectedProduct) {
+@if (Product) {
   <div>
-    <img [src]="selectedProduct.Image" class="card-img-top object-fit-contain p-2" style="height: 200px;">
-    <h2>{{ selectedProduct.productsName }}</h2>
-    <p>{{ selectedProduct.Description }}</p>
-    <p>Category: {{ selectedProduct.category }}</p>
-    <p>Price: {{ selectedProduct.Price }}$</p>
-    @if (selectedProduct.discount > 0) {
-      <p>Discount: {{ selectedProduct.discount }}%</p>
+    <img [src]="Product.img" class="card-img-top object-fit-contain p-2" style="height: 200px;">
+    <h2>{{ Product.name }}</h2>
+    <p>{{ Product.description }}</p>
+    <p>Category: {{ Product.category }}</p>
+    <p>Price: {{ Product.price }}$</p>
+    @if (Product.discount > 0) {
+      <p>Discount: {{ Product.discount }}%</p>
     }
-    <p>{{ selectedProduct.Availability ? 'Available' : 'Out of Stock' }}</p>
+    <p>{{ Product.isAvailable ? 'Available' : 'Out of Stock' }}</p>
   </div>
 } @else {
   <p>Product not found.</p>

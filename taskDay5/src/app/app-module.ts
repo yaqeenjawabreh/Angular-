@@ -8,7 +8,8 @@ import { CategoriesComponent } from './categories-component/categories-component
 import { ProductDetailsComponent } from './product-details-component/product-details-component';
 import { NotFoundComponent } from './not-found-component/not-found-component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-
+import { AddProductComponent } from './add-product-component/add-product-component';
+import { FormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     App,
@@ -17,8 +18,9 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     CategoriesComponent,
     ProductDetailsComponent,
     NotFoundComponent,
+    AddProductComponent,
   ],
-  imports: [BrowserModule, AppRoutingModule, NgbModule],
+  imports: [BrowserModule, AppRoutingModule, NgbModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
   bootstrap: [App],
 })
