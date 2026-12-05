@@ -1,0 +1,31 @@
+
+
+<section class="container m-5" >
+  <h2 class="mb-4"> Special Offers</h2>
+<p class="mb-4">Explore our special offers. Click on a product to view more details.</p>
+@if(Products){ 
+<div class="row">
+    @for(product of Products;track product.id){
+     <div class="col-12 col-md-6 col-lg-3 ">
+        <div class="card mb-4 shadow-sm">
+          <img [src]="product.image" class="card-img-top product-img" alt="{{ product.name }}" []>
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text">{{ product.description }}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="text-muted">{{ product.price|currency }}</span>
+            <span class="badge bg-warning text-dark">Discount: {{product.discount|percent}} </span>
+          </div>
+
+          <div><span>Price after discount:{{ (product.price - (product.price * product.discount) / 100)}}</span></div>
+          <br>
+        <button [routerLink]="['/product',product.id]" type="button" class="btn btn-primary">Details</button>
+      
+        </div>
+      </div>
+    </div>
+}
+
+</div>}
+  @else{<p>no Special Offers</p>}
+  </section>

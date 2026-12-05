@@ -1,0 +1,34 @@
+<div class="category-filter-bar mb-4" role="tablist">
+  @for (category of categories; track category) {
+    <button
+      type="button"
+      class="category-tab"
+      [class.active]="selectedCategory === category"
+      (click)="selectCategory(category)"
+    >
+      {{ category }}
+    </button>
+  }
+</div>
+
+<div class="row">
+  @for (product of displayedProducts; track product.id) {
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="card m-4 shadow-sm">
+        <img
+          [src]="product.image"
+          class="card-img-top product-img"
+          [alt]="product.name"
+        >
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text">{{ product.description }}</p>
+          <p class="card-text">{{ product.price | currency }}</p>
+          <button [routerLink]="['/product', product.id]" type="button" class="btn btn-primary">
+            Details
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

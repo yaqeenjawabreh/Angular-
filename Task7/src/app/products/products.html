@@ -1,0 +1,42 @@
+
+<section class="container m-5" >
+  <h2 class="mb-4"> Products</h2>
+<p class="mb-4">Explore our top products. Click on a product to view more details.</p>
+  <div class="row">
+    @for(product of Products;track product.id){
+     <div class="col-12 col-md-6 col-lg-3 ">
+        <div class="card  mb-4"
+          [ngClass]="{
+            'product-available': product.isAvailable,
+            'product-unavailable': !product.isAvailable,
+            'has-discount': product.discount > 0
+          }"
+         >
+          <img [src]="product.image" class="card-img-top product-img" alt="{{ product.name }}" >
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name |uppercase}}</h5>
+          <p class="card-text">{{ product.description|slice:0:25 }}</p>
+          <p class="card-text">{{product.category|titlecase}}</p>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="text-muted">{{ product.price|currency }}</span>
+            <span class="badge bg-warning text-dark">Discount: {{product.discount|percent}} </span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            @if(product.isAvailable){
+                <span class="text-white badge bg-success">Available</span>
+            }
+            @else{
+               <span class="text-white badge bg-danger">Out of Stack</span>}
+            @if(product.discount>0){<span class="badge bg-primary">Special offer</span>}
+          </div>
+          <br>
+        <button [routerLink]="['/product',product.id]" type="button" class="btn btn-primary">Details</button>
+        
+        </div>
+      </div>
+    </div>
+}
+
+</div>
