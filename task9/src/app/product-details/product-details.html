@@ -1,0 +1,33 @@
+<section class="container m-5">
+  @if (product(); as product) {
+    <img [src]="product.thumbnail" [alt]="product.title" width="300" />
+
+    <h2>{{ product.title }}</h2>
+    <p>Category: {{ product.category | titlecase }}</p>
+    <p>Brand: {{ product.brand }}</p>
+    <p>Rating: {{ product.rating }}</p>
+    <p>{{ product.description }}</p>
+
+    <p>Original price: {{ product.price | currency }}</p>
+    <p>Discount: {{ product.discountPercentage }}%</p>
+    <p>Price after discount: {{ priceAfterDiscount(product) | currency }}</p>
+    <p>Stock: {{ product.stock }}</p>
+
+    <h4>Technical Specifications</h4>
+    <p>Weight: {{ product.weight }} kg</p>
+    <p>Dimensions: {{ product.dimensions.width }} x {{ product.dimensions.height }} x {{ product.dimensions.depth }} cm</p>
+    <p>Warranty: {{ product.warrantyInformation }}</p>
+    <p>Shipping: {{ product.shippingInformation }}</p>
+
+    <p>
+      Quantity:
+      <button (click)="Decrease()" class="btn btn-secondary">-</button>
+      {{ quantity }}
+      <button (click)="Increase()" class="btn btn-secondary">+</button>
+    </p>
+    <button (click)="addToCart(product)" class="btn btn-success">Add to Cart</button>
+    <p>{{ message }}</p>
+  }
+
+  <button routerLink="" type="button" class="btn btn-primary">back to product</button>
+</section>

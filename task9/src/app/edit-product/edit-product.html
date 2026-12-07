@@ -1,0 +1,60 @@
+<section class="container m-5">
+  <h2>Update Product</h2>
+
+  @if (product(); as product) {
+    <form>
+      <div class="form-group">
+        <label for="title">Product Name:</label>
+        <input [(ngModel)]="product.title" name="title" type="text" class="form-control" id="title" />
+      </div>
+      <div class="form-group">
+        <label for="description">Description:</label>
+        <textarea [(ngModel)]="product.description" name="description" class="form-control" id="description"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="price">Price:</label>
+        <input [(ngModel)]="product.price" name="price" type="number" class="form-control" id="price" />
+      </div>
+      <div class="form-group">
+        <label for="brand">Brand:</label>
+        <input [(ngModel)]="product.brand" name="brand" type="text" class="form-control" id="brand" />
+      </div>
+      <div class="form-group">
+        <label for="category">Category:</label>
+        <input [(ngModel)]="product.category" name="category" type="text" class="form-control" id="category" />
+      </div>
+      <div class="form-group">
+        <label for="stock">Stock Quantity:</label>
+        <input [(ngModel)]="product.stock" name="stock" type="number" class="form-control" id="stock" />
+      </div>
+      <div class="form-group">
+        <label for="discount">Discount Percentage:</label>
+        <input [(ngModel)]="product.discountPercentage" name="discountPercentage" type="number" class="form-control" id="discount" />
+      </div>
+      <div class="form-group">
+        <label for="image">Product Image (URL):</label>
+        <input [(ngModel)]="product.thumbnail" name="thumbnail" type="text" class="form-control" id="image" />
+      </div>
+    </form>
+
+    <button (click)="updateProduct(product)" class="btn btn-success mt-3">Update Product</button>
+  }
+
+  <p class="mt-3">{{ message() }}</p>
+
+  <!-- the product returned from the API after the update -->
+  @if (updatedProduct(); as updated) {
+    <h4>Updated Product Information</h4>
+    <img [src]="updated.thumbnail" [alt]="updated.title" width="150" />
+    <p>ID: {{ updated.id }}</p>
+    <p>Name: {{ updated.title }}</p>
+    <p>Description: {{ updated.description }}</p>
+    <p>Price: {{ updated.price | currency }}</p>
+    <p>Brand: {{ updated.brand }}</p>
+    <p>Category: {{ updated.category }}</p>
+    <p>Stock: {{ updated.stock }}</p>
+    <p>Discount: {{ updated.discountPercentage }}%</p>
+  }
+
+  <button routerLink="/manage" class="btn btn-primary">Back to Product Management</button>
+</section>

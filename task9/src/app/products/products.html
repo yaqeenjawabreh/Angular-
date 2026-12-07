@@ -1,0 +1,58 @@
+<section class="container m-5">
+  <h2>Products</h2>
+  <p>Explore our top products. Click on a product to view more details.</p>
+
+  <!-- Categories -->
+  <div class="mb-4">
+    @for (category of categories; track category) {
+      <button
+        type="button"
+        class="btn btn-secondary m-1"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category | titlecase }}
+      </button>
+    }
+  </div>
+
+  <div class="row">
+    @for (product of products(); track product.id) {
+      <div class="col-12 col-md-6 col-lg-3">
+        <div
+          class="card mb-4"
+          [ngClass]="{
+            'border-success': (product.stock ?? 0) > 0,
+            'border-danger': (product.stock ?? 0) <= 0
+          }"
+        >
+          <img [src]="product.thumbnail" class="card-img-top product-img" [alt]="product.title" />
+
+          <div class="card-body">
+            <p>{{ product.category | titlecase }}</p>
+            <h5 class="card-title">{{ product.title | uppercase }}</h5>
+            <p class="card-text">{{ product.description | slice:0:55 }}...</p>
+
+            <p>Brand: {{ product.brand }}</p>
+            <p>Rating: {{ product.rating }}</p>
+            <p>Price: {{ product.price | currency }}</p>
+
+            @if ((product.discountPercentage ?? 0) > 0) {
+              <p>Discount: {{ product.discountPercentage }}%</p>
+            }
+
+            @if ((product.stock ?? 0) > 0) {
+              <p>Available</p>
+            } @else {
+              <p>Out of Stock</p>
+            }
+
+            <button [routerLink]="['/product', product.id]" type="button" class="btn btn-primary">
+              Details
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

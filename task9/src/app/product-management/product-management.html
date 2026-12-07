@@ -1,0 +1,35 @@
+<section class="container m-5">
+  <h2>Product Management</h2>
+
+  <p>{{ message() }}</p>
+
+  <table class="table">
+    <tbody>
+      <tr>
+        <th>Image</th>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Brand</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+      @for (product of products(); track product.id) {
+        <tr>
+          <td><img [src]="product.thumbnail" [alt]="product.title" width="60" /></td>
+          <td>{{ product.id }}</td>
+          <td>{{ product.title }}</td>
+          <td>{{ product.brand }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.price | currency }}</td>
+          <td>{{ product.stock }}</td>
+          <td>
+            <button [routerLink]="['/edit-product', product.id]" class="btn btn-primary m-1">Edit Product</button>
+            <button (click)="deleteProduct(product)" class="btn btn-danger m-1">Delete Product</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
